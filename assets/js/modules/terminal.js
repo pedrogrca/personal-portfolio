@@ -29,9 +29,10 @@ const COMMANDS = {
     "tools  → Git · GitHub · Trello",
   ],
   projects: () => [
-    "1. Elo Potiguar   — liderança · UI/UX · Hackathon Top 5",
-    "2. Bunker Seguros — Django · CRUD · Auth · Kanban",
-    "→ role a página até a seção Projetos para ver detalhes.",
+    "1. Elo Potiguar — liderança · UI/UX · Hackathon Top 5",
+    "   → elopotiguar.vercel.app",
+    "2. Ordem Dev    — software house · cofundador",
+    "   → ordemdevportfolio.vercel.app",
   ],
   experience: () => [
     "Ordem Dev        — Dev Full-Stack & cofundador (atual)",

@@ -16,7 +16,6 @@
   grid-template-columns: 1.35fr 0.9fr;
   gap: var(--sp-12);
   align-items: center;
-  width: 100%;
 }
 .hero__badge { margin-bottom: var(--sp-8); }
 
@@ -26,7 +25,9 @@
   letter-spacing: var(--ls-display);
   margin-bottom: var(--sp-6);
 }
-.hero__title .line { display: block; overflow: hidden; }
+/* padding-bottom dá folga para o overflow:hidden não cortar a cedilha do "ç";
+   o margin-bottom negativo devolve o espaçamento apertado entre as linhas. */
+.hero__title .line { display: block; overflow: hidden; padding-bottom: 0.26em; margin-bottom: -0.2em; }
 /* cada palavra sobe na entrada (JS split) */
 .hero__title .word {
   display: inline-block;
@@ -533,8 +534,10 @@
 }
 .project:nth-child(even) .project__visual { border-left: none; border-right: 1px solid var(--border); }
 .project__mock {
-  width: 78%;
-  aspect-ratio: 16 / 11;
+  display: flex;
+  flex-direction: column;
+  width: 84%;
+  aspect-ratio: 16 / 10;
   border-radius: var(--r-md);
   border: 1px solid var(--border-strong);
   background: var(--bg-soft);
@@ -543,14 +546,24 @@
   transform: translateZ(40px);
   transition: transform var(--dur) var(--ease-out-expo);
 }
+.project:hover .project__mock { transform: translateZ(40px) scale(1.015); }
 .project__mock-bar {
   display: flex;
   align-items: center;
   gap: 6px;
   padding: var(--sp-3);
   border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  flex-shrink: 0;
 }
 .project__mock-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--border-strong); }
+.project__shot {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
 .project__mock-body {
   display: grid;
   place-items: center;
