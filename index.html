@@ -1,11 +1,848 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfólio | Pedro Graça</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+
+  <!-- ============ SEO ============ -->
+  <title>Pedro Graça — Desenvolvedor Full-Stack</title>
+  <meta name="description" content="Pedro Henrique Graça — Desenvolvedor Full-Stack e cofundador da Ordem Dev. Transformo ideias em produtos digitais escaláveis com Python, Django, JavaScript e design de interface." />
+  <meta name="author" content="Pedro Henrique Graça de Assis Silva" />
+  <meta name="keywords" content="desenvolvedor full-stack, front-end, back-end, Python, Django, JavaScript, React, UI/UX, Natal, RN, portfólio, Ordem Dev" />
+  <meta name="theme-color" content="#08080a" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)" />
+  <link rel="canonical" href="https://pedrograca.dev/" />
+
+  <!-- ============ Open Graph / Twitter ============ -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Pedro Graça — Desenvolvedor Full-Stack" />
+  <meta property="og:description" content="Transformo ideias em produtos digitais escaláveis. Full-Stack, UI/UX e cofundador da Ordem Dev." />
+  <meta property="og:url" content="https://pedrograca.dev/" />
+  <meta property="og:image" content="https://pedrograca.dev/assets/img/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Pedro Graça — Desenvolvedor Full-Stack" />
+  <meta name="twitter:description" content="Transformo ideias em produtos digitais escaláveis. Full-Stack, UI/UX e cofundador da Ordem Dev." />
+  <meta name="twitter:image" content="https://pedrograca.dev/assets/img/og-image.png" />
+
+  <!-- ============ Ícones / Manifest ============ -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237c5cff'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='16' font-weight='bold' fill='white' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E" />
+  <link rel="manifest" href="site.webmanifest" />
+
+  <!-- ============ Fontes (preconnect + display swap) ============ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" />
+
+  <!-- ============ CSS (paralelo, ordem = cascata) ============ -->
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/layout.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/sections.css" />
+
+  <!-- ============ Anti-flash: aplica o tema antes de pintar ============ -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("pg-theme");
+        var sys = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", saved || sys);
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- ============ JSON-LD / Schema.org ============ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Pedro Henrique Graça de Assis Silva",
+    "alternateName": "Pedro Graça",
+    "jobTitle": "Desenvolvedor Full-Stack",
+    "description": "Desenvolvedor Full-Stack e cofundador da Ordem Dev. Especialista em Python, Django, JavaScript e UI/UX.",
+    "url": "https://pedrograca.dev/",
+    "image": "https://pedrograca.dev/assets/img/og-image.png",
+    "email": "mailto:pedrograaca@gmail.com",
+    "sameAs": [
+      "https://github.com/pedrogrca",
+      "https://linkedin.com/in/pedrogrca"
+    ],
+    "knowsLanguage": [
+      { "@type": "Language", "name": "Português", "alternateName": "pt" },
+      { "@type": "Language", "name": "Inglês", "alternateName": "en" }
+    ],
+    "knowsAbout": ["JavaScript", "Python", "Django", "C#", "SQL", "Supabase", "UI/UX Design", "APIs REST", "Git"],
+    "alumniOf": {
+      "@type": "EducationalOrganization",
+      "name": "IFRN — Instituto Federal do Rio Grande do Norte"
+    },
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Ordem Dev"
+    }
+  }
+  </script>
 </head>
+
 <body>
-    
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <!-- ================= SPRITE DE ÍCONES (autoral, linha) ================= -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.36-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.4 9.4 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.03 10.03 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.22.79 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35ZM12.05 21.5h-.01a9.42 9.42 0 0 1-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36a9.44 9.44 0 1 1 8 4.42Zm5.5-14.94A11.36 11.36 0 0 0 2.1 21.85L.5 24l2.42-.63a11.36 11.36 0 0 0 5.44 1.38h.01a11.36 11.36 0 0 0 9.19-18.19Z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-8 8M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15c-1 1-1.5 4-1.5 4s3-.5 4-1.5M15 5c2.5 0 4 1.5 4 4l-8 8-4-4 8-8ZM9 15l-1.5-1.5M14 10a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 2.5 15 0 18M12 3c-2.5 2.5-2.5 15 0 18"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM22 20v-2a4 4 0 0 0-3-3.87M16 3.13A4 4 0 0 1 16 11"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M12 8l2 2-2 2-2-2 2-2Z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5ZM4 19a2 2 0 0 1 2-2h13"/></symbol>
+    <symbol id="i-graduation" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 4 2 9l10 5 10-5ZM6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 4-6-4-6M8 6l-4 6 4 6"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <!-- tech icons -->
+    <symbol id="t-html" viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h16l-1.4 16L12 21l-6.6-2L4 3Zm12.7 4H8.2l.15 2h8.15l-.5 5.8L12 16.2l-3.9-1.1-.2-2.5h1.9l.1 1.2 2.1.6 2.1-.6.22-2.4H7.7L7.2 5.9h9.7l-.2 1.1Z"/></symbol>
+    <symbol id="t-css" viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h16l-1.4 16L12 21l-6.6-2L4 3Zm13 4H8.4l.2 2h8.1l-.5 5.9-4.2 1.2-4.2-1.2-.28-3h1.98l.14 1.5 2.36.66 2.37-.66.25-2.66H7.7L7.2 5.9h10l-.2 1.1Z"/></symbol>
+    <symbol id="t-js" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3V3Zm10.5 14.2c.4.85 1.1 1.48 2.5 1.48 1.55 0 2.6-.83 2.6-2.35 0-1.4-.8-2.02-2.23-2.64l-.42-.18c-.72-.31-1.03-.52-1.03-1.02 0-.41.31-.72.8-.72.48 0 .79.2 1.08.72l1.3-.84c-.55-.96-1.31-1.33-2.38-1.33-1.5 0-2.46.96-2.46 2.22 0 1.37.8 2.02 2.02 2.54l.42.18c.76.33 1.21.54 1.21 1.11 0 .48-.44.83-1.14.83-.83 0-1.3-.43-1.66-1.02l-1.36.79ZM7.9 17.3c.3.53.57.98 1.22.98.62 0 1.01-.24 1.01-1.19v-6.4h1.66v6.42c0 1.96-1.15 2.85-2.82 2.85-1.51 0-2.39-.78-2.84-1.72L7.9 17.3Z"/></symbol>
+    <symbol id="t-python" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c-2.8 0-4.5 1-4.5 3v2h5v.6H5.5C3.6 7.6 2.5 9 2.5 12s1.1 4.4 3 4.4H7v-2.2c0-1.9 1.5-3.4 3.4-3.4h3.4c1.6 0 2.7-1.2 2.7-2.7V5C16.5 3 14.8 2 12 2ZM9 4.2a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8ZM21.5 12c0-3-1.1-4.4-3-4.4H17v2.2c0 1.9-1.5 3.4-3.4 3.4H10.2c-1.5 0-2.7 1.2-2.7 2.7V19c0 2 1.9 3 4.5 3s4.5-1 4.5-3v-2h-5v-.6h6.5c1.9 0 3-1.4 3-4.4ZM15 19.8a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8Z"/></symbol>
+    <symbol id="t-django" viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 3h3v13.7c-1.4.3-2.5.4-3.6.4C5 17.1 3.4 15.2 3.4 12c0-3.1 1.7-5.1 4.3-5.1.5 0 .9.05 1.4.2V3H8.5Zm0 6.1c-.3-.1-.6-.15-1-.15-1.3 0-2 .9-2 2.9 0 1.95.7 2.8 2 2.8.3 0 .6 0 1-.1V9.1ZM13.5 6.9h3v9.3c0 1.9-.15 2.8-.6 3.6-.5.85-1.4 1.4-2.9 1.9l-1.5-2c1.4-.35 2-1 2-2.3V6.9Zm0-3.9h3v2.5h-3V3Z"/></symbol>
+    <symbol id="t-sql" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></symbol>
+    <symbol id="t-supabase" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 13.5c-.5.6-.1 1.5.7 1.5H12v7l9-11.5c.5-.6.1-1.5-.7-1.5H13V2Z"/></symbol>
+    <symbol id="t-git" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="9" r="2.5"/><path d="M6 8.5v7M18 11.5c0 3-3 3.5-6 3.5"/></symbol>
+    <symbol id="t-figma" viewBox="0 0 24 24" fill="currentColor"><path d="M9 2h3v6H9a3 3 0 1 1 0-6Zm3 0h3a3 3 0 1 1 0 6h-3V2Zm0 8h3a3 3 0 1 1-3 3v-3Zm-3 0h3v3a3 3 0 1 1-3-3Zm0 8h3v-2a3 3 0 1 0-3 2Z"/></symbol>
+    <symbol id="t-api" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8 3 12l4 4M17 8l4 4-4 4M14 4l-4 16"/></symbol>
+    <symbol id="t-csharp" viewBox="0 0 24 24" fill="currentColor"><text x="12" y="16.5" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="700" text-anchor="middle">C#</text></symbol>
+    <symbol id="t-trello" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="3"/><rect x="6.5" y="6.5" width="4" height="10" rx="1" fill="currentColor" stroke="none"/><rect x="13.5" y="6.5" width="4" height="6" rx="1" fill="currentColor" stroke="none"/></symbol>
+  </svg>
+
+  <!-- ================= PRELOADER ================= -->
+  <div class="preloader" role="status" aria-label="Carregando">
+    <div class="preloader__inner">
+      <div class="preloader__count mono" data-count>000</div>
+      <div class="preloader__bar"><i></i></div>
+      <div class="preloader__label">Pedro Graça · Portfólio</div>
+    </div>
+  </div>
+  <div class="preloader__curtain" aria-hidden="true"></div>
+
+  <!-- ================= CURSOR / FUNDO / GRÃO ================= -->
+  <div class="cursor" aria-hidden="true">
+    <div class="cursor__ring"></div>
+    <div class="cursor__dot"></div>
+  </div>
+  <div class="backdrop" aria-hidden="true">
+    <div class="backdrop__grid" data-parallax="-0.04"></div>
+    <div class="backdrop__orb backdrop__orb--1"></div>
+    <div class="backdrop__orb backdrop__orb--2"></div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ================= HEADER ================= -->
+  <header class="header">
+    <div class="header__inner">
+      <a class="logo" href="#inicio" aria-label="Início">
+        <span class="logo__mark">PG</span>
+        <span>Pedro Graça</span>
+        <span class="logo__dot"></span>
+      </a>
+
+      <nav class="nav" aria-label="Navegação principal">
+        <ul class="nav__list">
+          <li><a class="nav__link" data-nav href="#sobre">Sobre</a></li>
+          <li><a class="nav__link" data-nav href="#stack">Stack</a></li>
+          <li><a class="nav__link" data-nav href="#experiencia">Experiência</a></li>
+          <li><a class="nav__link" data-nav href="#projetos">Projetos</a></li>
+          <li><a class="nav__link" data-nav href="#conquistas">Conquistas</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__actions">
+        <button class="theme-toggle" type="button" aria-label="Alternar tema">
+          <svg class="icon-moon"><use href="#i-moon"/></svg>
+          <svg class="icon-sun"><use href="#i-sun"/></svg>
+        </button>
+        <a class="btn btn--primary btn--sm btn--contact" data-magnetic="0.3" href="#contato">
+          Vamos conversar <svg><use href="#i-arrow"/></svg>
+        </a>
+        <button class="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+          <span class="burger__box"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+    <div class="header__progress"></div>
+  </header>
+
+  <!-- ================= MENU MOBILE ================= -->
+  <div class="menu" id="menu">
+    <ul class="menu__list">
+      <li><a class="menu__link" style="--i:0" href="#sobre"><span class="idx">01</span> Sobre</a></li>
+      <li><a class="menu__link" style="--i:1" href="#stack"><span class="idx">02</span> Stack</a></li>
+      <li><a class="menu__link" style="--i:2" href="#experiencia"><span class="idx">03</span> Experiência</a></li>
+      <li><a class="menu__link" style="--i:3" href="#projetos"><span class="idx">04</span> Projetos</a></li>
+      <li><a class="menu__link" style="--i:4" href="#conquistas"><span class="idx">05</span> Conquistas</a></li>
+      <li><a class="menu__link" style="--i:5" href="#contato"><span class="idx">06</span> Contato</a></li>
+    </ul>
+    <div class="menu__footer">
+      <a href="https://github.com/pedrogrca" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://linkedin.com/in/pedrogrca" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:pedrograaca@gmail.com">Email</a>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="inicio">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <span class="status-badge hero__badge" data-reveal="fade">
+            <span class="live-dot"></span> Disponível para estágio &amp; freelance
+          </span>
+
+          <h1 class="hero__title">
+            <span class="line"><span class="word" style="--wi:0">Pedro</span></span>
+            <span class="line"><span class="word grad" style="--wi:1">Graça</span></span>
+          </h1>
+
+          <p class="hero__role" data-reveal style="--delay:600ms">
+            <span class="bar"></span> Desenvolvedor Full-Stack
+          </p>
+
+          <p class="hero__lead" data-reveal style="--delay:700ms">
+            Transformo ideias em <b>produtos digitais escaláveis</b> — do banco de dados ao
+            último pixel da interface.
+          </p>
+
+          <div class="hero__cta" data-reveal style="--delay:800ms">
+            <a class="btn btn--primary" data-magnetic href="#projetos">
+              Ver projetos <svg><use href="#i-arrow"/></svg>
+            </a>
+            <a class="btn btn--ghost" data-magnetic href="#contato">
+              Entrar em contato
+            </a>
+          </div>
+
+          <div class="hero__meta" data-reveal style="--delay:900ms">
+            <div class="hero__meta-item">
+              <div class="n">Top 5</div>
+              <div class="l">Hackathon do Sol</div>
+            </div>
+            <div class="hero__meta-item">
+              <div class="n"><span data-count-to="3" data-suffix="+"></span></div>
+              <div class="l">Experiências</div>
+            </div>
+            <div class="hero__meta-item">
+              <div class="n">C2</div>
+              <div class="l">Inglês fluente</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Retrato: substitua o placeholder por <img src="assets/img/pedro.jpg" ...> -->
+        <div class="hero__portrait" data-reveal="scale" style="--delay:400ms" data-parallax="0.06">
+          <!-- <img src="assets/img/pedro.jpg" alt="Pedro Graça" /> -->
+          <div class="portrait-placeholder">
+            <svg><use href="#i-user"/></svg>
+            <span>sua foto aqui</span>
+          </div>
+          <span class="hero__portrait-tag"><span class="live-dot" style="width:7px;height:7px;background:#37d67a;border-radius:50%"></span> Natal · Brasil</span>
+        </div>
+      </div>
+
+      <a class="hero__scroll" href="#sobre" aria-label="Rolar para baixo">
+        <span class="mouse"></span>
+        <span>scroll</span>
+      </a>
+    </section>
+
+    <!-- ================= MARQUEE ================= -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span class="marquee__item">HTML <span>✦</span></span>
+        <span class="marquee__item">CSS <span>✦</span></span>
+        <span class="marquee__item">JavaScript <span>✦</span></span>
+        <span class="marquee__item">Python <span>✦</span></span>
+        <span class="marquee__item">Django <span>✦</span></span>
+        <span class="marquee__item">SQL <span>✦</span></span>
+        <span class="marquee__item">Supabase <span>✦</span></span>
+        <span class="marquee__item">C# <span>✦</span></span>
+        <span class="marquee__item">UI/UX <span>✦</span></span>
+        <span class="marquee__item">Git <span>✦</span></span>
+        <!-- duplicado para loop contínuo -->
+        <span class="marquee__item">HTML <span>✦</span></span>
+        <span class="marquee__item">CSS <span>✦</span></span>
+        <span class="marquee__item">JavaScript <span>✦</span></span>
+        <span class="marquee__item">Python <span>✦</span></span>
+        <span class="marquee__item">Django <span>✦</span></span>
+        <span class="marquee__item">SQL <span>✦</span></span>
+        <span class="marquee__item">Supabase <span>✦</span></span>
+        <span class="marquee__item">C# <span>✦</span></span>
+        <span class="marquee__item">UI/UX <span>✦</span></span>
+        <span class="marquee__item">Git <span>✦</span></span>
+      </div>
+    </div>
+
+    <!-- ================= SOBRE ================= -->
+    <section class="section" id="sobre">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="section-head__index">01 — Sobre</span>
+          <h2>Curiosidade que virou<br />ofício.</h2>
+        </div>
+
+        <div class="about__grid">
+          <div class="about__body" data-reveal>
+            <p>
+              Comecei mexendo em código pela <b>curiosidade de entender como as coisas
+              funcionam por dentro</b> — e nunca mais parei. O que era hobby virou uma forma
+              de pensar: quebrar problemas grandes em partes pequenas e resolvê-los com
+              elegância.
+            </p>
+            <p>
+              Hoje sou <span class="accent">Desenvolvedor Full-Stack</span> e cofundador da
+              <b>Ordem Dev</b>, uma software house onde tiro projetos do papel de ponta a
+              ponta — arquitetura, back-end em <b>Django</b>, interfaces em <b>JavaScript</b>
+              e experiência pensada no <b>Figma</b>.
+            </p>
+            <p>
+              Já <b>liderei equipes</b> em hackathons, trabalhei usando <b>inglês
+              diariamente</b> e aprendi que boa engenharia não é só código que funciona —
+              é código que outras pessoas entendem. Continuo estudando todos os dias, porque
+              tecnologia que para de aprender, para de importar.
+            </p>
+            <div class="about__signature">
+              Pedro Henrique Graça
+              <small>Full-Stack Developer · Ordem Dev</small>
+            </div>
+          </div>
+
+          <aside class="about__aside" data-reveal="right">
+            <div class="stat-grid">
+              <div class="stat">
+                <div class="stat__n"><span data-count-to="3" data-suffix="+"></span></div>
+                <div class="stat__l">Experiências profissionais</div>
+              </div>
+              <div class="stat">
+                <div class="stat__n"><span data-count-to="2" data-suffix="+"></span></div>
+                <div class="stat__l">Projetos em destaque</div>
+              </div>
+              <div class="stat">
+                <div class="stat__n">Top 5</div>
+                <div class="stat__l">Hackathon do Sol</div>
+              </div>
+              <div class="stat">
+                <div class="stat__n">C2</div>
+                <div class="stat__l">Inglês (EF SET)</div>
+              </div>
+            </div>
+
+            <div class="now-card">
+              <div class="now-card__head">
+                <span class="live-dot" style="width:7px;height:7px;background:#37d67a;border-radius:50%"></span>
+                Atualmente
+              </div>
+              <div class="now-card__row">
+                <span class="ic"><svg><use href="#i-code"/></svg></span>
+                <div>
+                  <div class="t">Aprofundando Django &amp; C#</div>
+                  <div class="s">back-end &amp; APIs seguras</div>
+                </div>
+              </div>
+              <div class="now-card__row">
+                <span class="ic"><svg><use href="#i-rocket"/></svg></span>
+                <div>
+                  <div class="t">Construindo na Ordem Dev</div>
+                  <div class="s">projetos reais para clientes</div>
+                </div>
+              </div>
+              <div class="now-card__row">
+                <span class="ic"><svg><use href="#i-graduation"/></svg></span>
+                <div>
+                  <div class="t">Cursando ADS no IFRN</div>
+                  <div class="s">desde 2025 · metodologias ágeis</div>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STACK ================= -->
+    <section class="section" id="stack">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="section-head__index">02 — Stack</span>
+          <h2>Ferramentas que<br />uso todos os dias.</h2>
+          <p class="section-head__sub">Filtre por categoria. Cada tecnologia é algo que já usei em projeto real — nada de enfeite.</p>
+        </div>
+
+        <div class="stack__filters" role="tablist" aria-label="Filtrar tecnologias">
+          <button class="filter-btn is-active" data-filter="all">Todas</button>
+          <button class="filter-btn" data-filter="front">Front-End</button>
+          <button class="filter-btn" data-filter="back">Back-End</button>
+          <button class="filter-btn" data-filter="data">Banco de Dados</button>
+          <button class="filter-btn" data-filter="tools">Ferramentas</button>
+          <button class="filter-btn" data-filter="design">Design</button>
+          <button class="filter-btn" data-filter="lang">Idiomas</button>
+        </div>
+
+        <div class="stack__grid" data-reveal-group="50">
+          <div class="tech" data-reveal="scale" data-cat="front"><span class="tech__icon"><svg><use href="#t-html"/></svg></span><span class="tech__name">HTML5</span><span class="tech__cat">Front-End</span></div>
+          <div class="tech" data-reveal="scale" data-cat="front"><span class="tech__icon"><svg><use href="#t-css"/></svg></span><span class="tech__name">CSS3</span><span class="tech__cat">Front-End</span></div>
+          <div class="tech" data-reveal="scale" data-cat="front"><span class="tech__icon"><svg><use href="#t-js"/></svg></span><span class="tech__name">JavaScript</span><span class="tech__cat">Front-End</span></div>
+          <div class="tech" data-reveal="scale" data-cat="back"><span class="tech__icon"><svg><use href="#t-python"/></svg></span><span class="tech__name">Python</span><span class="tech__cat">Back-End</span></div>
+          <div class="tech" data-reveal="scale" data-cat="back"><span class="tech__icon"><svg><use href="#t-django"/></svg></span><span class="tech__name">Django</span><span class="tech__cat">Back-End</span></div>
+          <div class="tech" data-reveal="scale" data-cat="back"><span class="tech__icon"><svg><use href="#t-csharp"/></svg></span><span class="tech__name">C#</span><span class="tech__cat">Back-End</span></div>
+          <div class="tech" data-reveal="scale" data-cat="back"><span class="tech__icon"><svg><use href="#t-api"/></svg></span><span class="tech__name">APIs REST</span><span class="tech__cat">Back-End</span></div>
+          <div class="tech" data-reveal="scale" data-cat="data"><span class="tech__icon"><svg><use href="#t-sql"/></svg></span><span class="tech__name">SQL</span><span class="tech__cat">Banco</span></div>
+          <div class="tech" data-reveal="scale" data-cat="data"><span class="tech__icon"><svg><use href="#t-supabase"/></svg></span><span class="tech__name">Supabase</span><span class="tech__cat">Banco</span></div>
+          <div class="tech" data-reveal="scale" data-cat="tools"><span class="tech__icon"><svg><use href="#t-git"/></svg></span><span class="tech__name">Git</span><span class="tech__cat">Ferramenta</span></div>
+          <div class="tech" data-reveal="scale" data-cat="tools"><span class="tech__icon"><svg><use href="#i-github"/></svg></span><span class="tech__name">GitHub</span><span class="tech__cat">Ferramenta</span></div>
+          <div class="tech" data-reveal="scale" data-cat="tools"><span class="tech__icon"><svg><use href="#t-trello"/></svg></span><span class="tech__name">Trello / Kanban</span><span class="tech__cat">Ferramenta</span></div>
+          <div class="tech" data-reveal="scale" data-cat="design"><span class="tech__icon"><svg><use href="#t-figma"/></svg></span><span class="tech__name">Figma</span><span class="tech__cat">Design</span></div>
+          <div class="tech" data-reveal="scale" data-cat="design"><span class="tech__icon"><svg><use href="#i-spark"/></svg></span><span class="tech__name">UI/UX</span><span class="tech__cat">Design</span></div>
+          <div class="tech" data-reveal="scale" data-cat="lang"><span class="tech__icon"><svg><use href="#i-globe"/></svg></span><span class="tech__name">Inglês C2</span><span class="tech__cat">Idioma</span></div>
+          <div class="tech" data-reveal="scale" data-cat="lang"><span class="tech__icon"><svg><use href="#i-globe"/></svg></span><span class="tech__name">Português</span><span class="tech__cat">Nativo</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EXPERIÊNCIA ================= -->
+    <section class="section" id="experiencia">
+      <div class="container container--narrow">
+        <div class="section-head" data-reveal>
+          <span class="section-head__index">03 — Experiência</span>
+          <h2>Trajetória.</h2>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline__line"></div>
+
+          <article class="tl-item">
+            <div class="tl-item__dot"><svg><use href="#i-rocket"/></svg></div>
+            <div class="tl-item__body">
+              <div class="tl-item__top">
+                <div class="tl-item__role">Desenvolvedor Full-Stack <span class="tl-item__company">· Ordem Dev</span></div>
+                <div class="tl-item__period">05/2026 — Atual</div>
+              </div>
+              <p class="tl-item__desc">
+                Cofundação de iniciativa própria. Atuo no levantamento de requisitos com
+                clientes reais e no desenvolvimento de soluções web personalizadas —
+                arquitetura front &amp; back, integração com bancos de dados e APIs seguras,
+                organizando as demandas por Kanban.
+              </p>
+              <div class="tl-item__tags">
+                <span class="chip">Django</span>
+                <span class="chip">JavaScript</span>
+                <span class="chip">APIs REST</span>
+                <span class="chip">Kanban</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="tl-item">
+            <div class="tl-item__dot"><svg><use href="#i-briefcase"/></svg></div>
+            <div class="tl-item__body">
+              <div class="tl-item__top">
+                <div class="tl-item__role">Jovem Aprendiz Administrativo <span class="tl-item__company">· Alares</span></div>
+                <div class="tl-item__period">04/2026 — Atual</div>
+              </div>
+              <p class="tl-item__desc">
+                Suporte operacional e administrativo com foco na organização de fluxos de
+                trabalho e gestão de informações internas, colaborando em equipe para o
+                cumprimento de prazos institucionais.
+              </p>
+              <div class="tl-item__tags">
+                <span class="chip">Excel</span>
+                <span class="chip">Power BI</span>
+                <span class="chip">Organização</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="tl-item">
+            <div class="tl-item__dot"><svg><use href="#i-globe"/></svg></div>
+            <div class="tl-item__body">
+              <div class="tl-item__top">
+                <div class="tl-item__role">Expert em Interação Bilíngue <span class="tl-item__company">· Teleperformance</span></div>
+                <div class="tl-item__period">04/2025 — 08/2025</div>
+              </div>
+              <p class="tl-item__desc">
+                Atendimento especializado a clientes internacionais usando <b>inglês
+                avançado</b> para mediação de conflitos e suporte técnico. Ambiente
+                multicultural, exigindo clareza na comunicação e documentação de processos.
+              </p>
+              <div class="tl-item__tags">
+                <span class="chip">Inglês C2</span>
+                <span class="chip">Internacional</span>
+                <span class="chip">Comunicação</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROJETOS ================= -->
+    <section class="section" id="projetos">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="section-head__index">04 — Projetos</span>
+          <h2>Trabalhos<br />selecionados.</h2>
+        </div>
+
+        <div class="projects__grid">
+          <!-- Projeto 1 -->
+          <article class="project card card--spot" data-reveal>
+            <div class="project__body">
+              <span class="project__index">Projeto 01</span>
+              <h3 class="project__title">Elo Potiguar</h3>
+              <p class="project__desc">
+                Hub de impacto ESG criado no <b>Hackathon do Sol</b>: uma plataforma de
+                transparência auditável para o terceiro setor. Liderei a equipe, apresentei o
+                pitch de negócios (B2B SaaS) e desenhei a interface no Figma, integrando o
+                front responsivo ao Supabase com autenticação segura.
+              </p>
+              <div class="project__tags">
+                <span class="chip chip--accent">Liderança</span>
+                <span class="chip">UI/UX</span>
+                <span class="chip">JavaScript</span>
+                <span class="chip">Supabase</span>
+                <span class="chip">Figma</span>
+              </div>
+              <div class="project__meta">
+                <div><span class="k">Papel</span><span class="v">Líder &amp; Orador</span></div>
+                <div><span class="k">Evento</span><span class="v">Hackathon do Sol</span></div>
+                <div><span class="k">Resultado</span><span class="v">Top 5 Finalistas</span></div>
+              </div>
+              <div class="project__links">
+                <a class="btn btn--ghost btn--sm" data-magnetic href="#" aria-label="Ver Elo Potiguar">
+                  Ver projeto <svg><use href="#i-external"/></svg>
+                </a>
+              </div>
+            </div>
+            <div class="project__visual" data-tilt="7">
+              <span class="project__badge">🏆 Top 5</span>
+              <div class="project__mock">
+                <div class="project__mock-bar"><i></i><i></i><i></i></div>
+                <div class="project__mock-body">Elo Potiguar</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Projeto 2 -->
+          <article class="project card card--spot" data-reveal>
+            <div class="project__body">
+              <span class="project__index">Projeto 02</span>
+              <h3 class="project__title">Bunker Seguros</h3>
+              <p class="project__desc">
+                Aplicação de gestão de apólices de seguros: arquitetura de interface no Figma
+                para navegação intuitiva, <b>CRUD completo de segurados</b> e módulo de
+                autenticação seguro em Django. Fluxo da equipe organizado via Trello/Kanban.
+              </p>
+              <div class="project__tags">
+                <span class="chip chip--accent">Django</span>
+                <span class="chip">CRUD</span>
+                <span class="chip">Auth</span>
+                <span class="chip">SQLite</span>
+                <span class="chip">Figma</span>
+              </div>
+              <div class="project__meta">
+                <div><span class="k">Stack</span><span class="v">Django + SQLite</span></div>
+                <div><span class="k">Foco</span><span class="v">Full-Stack</span></div>
+                <div><span class="k">Gestão</span><span class="v">Trello / Kanban</span></div>
+              </div>
+              <div class="project__links">
+                <a class="btn btn--ghost btn--sm" data-magnetic href="#" aria-label="Ver Bunker Seguros">
+                  Ver projeto <svg><use href="#i-external"/></svg>
+                </a>
+              </div>
+            </div>
+            <div class="project__visual" data-tilt="7">
+              <span class="project__badge">Full-Stack</span>
+              <div class="project__mock">
+                <div class="project__mock-bar"><i></i><i></i><i></i></div>
+                <div class="project__mock-body">Bunker Seguros</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONSOLE / TERMINAL ================= -->
+    <section class="section" id="console">
+      <div class="container">
+        <div class="section-head" data-reveal style="text-align:center;align-items:center;margin-inline:auto">
+          <span class="section-head__index">05 — Interativo</span>
+          <h2>Explore no terminal.</h2>
+          <p class="section-head__sub" style="margin-inline:auto;text-align:center">Digite <b>help</b> e descubra atalhos sobre mim. Sim, ele funciona de verdade.</p>
+        </div>
+
+        <div class="console" data-terminal data-reveal="scale">
+          <div class="console__bar">
+            <div class="console__dots"><i></i><i></i><i></i></div>
+            <div class="console__title">pedro@portfolio — zsh</div>
+          </div>
+          <div class="console__body"></div>
+        </div>
+        <p class="console__hint">
+          dica: tente <kbd>whoami</kbd> · <kbd>projects</kbd> · <kbd>contact</kbd> · <kbd>clear</kbd>
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= CONQUISTAS (bento) ================= -->
+    <section class="section" id="conquistas">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="section-head__index">06 — Conquistas</span>
+          <h2>Marcos que<br />me definem.</h2>
+        </div>
+
+        <div class="bento" data-reveal-group="70">
+          <div class="bento__cell bento__cell--feature" data-reveal>
+            <span class="bento__ic"><svg><use href="#i-trophy"/></svg></span>
+            <div>
+              <div class="bento__big">Top <span data-count-to="5"></span></div>
+              <div class="bento__t">Finalista no Hackathon do Sol</div>
+              <p class="bento__s">Líder de equipe e orador do Elo Potiguar, no eixo de beneficência e transparência social.</p>
+            </div>
+          </div>
+          <div class="bento__cell bento__cell--wide" data-reveal>
+            <span class="bento__ic"><svg><use href="#i-globe"/></svg></span>
+            <div>
+              <div class="bento__t">Inglês C2</div>
+              <p class="bento__s">Fluência plena, comprovada em experiência profissional internacional diária.</p>
+            </div>
+          </div>
+          <div class="bento__cell" data-reveal>
+            <span class="bento__ic"><svg><use href="#i-users"/></svg></span>
+            <div>
+              <div class="bento__t">Liderança</div>
+              <p class="bento__s">Times em hackathons e projetos.</p>
+            </div>
+          </div>
+          <div class="bento__cell" data-reveal>
+            <span class="bento__ic"><svg><use href="#i-rocket"/></svg></span>
+            <div>
+              <div class="bento__t">Software House</div>
+              <p class="bento__s">Cofundador da Ordem Dev.</p>
+            </div>
+          </div>
+          <div class="bento__cell bento__cell--wide" data-reveal>
+            <span class="bento__ic"><svg><use href="#i-briefcase"/></svg></span>
+            <div>
+              <div class="bento__t">Experiência Internacional</div>
+              <p class="bento__s">Atendimento a clientes globais, comunicação e trabalho sob pressão em outro idioma.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FORMAÇÃO ================= -->
+    <section class="section" id="formacao">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="section-head__index">07 — Formação</span>
+          <h2>Aprendizado<br />contínuo.</h2>
+        </div>
+
+        <div class="edu__grid">
+          <article class="edu-card card--spot" data-reveal="left">
+            <div class="edu-card__head">
+              <span class="edu-card__logo"><svg><use href="#i-graduation"/></svg></span>
+              <div>
+                <div class="edu-card__inst">IFRN</div>
+                <div class="edu-card__period">Instituto Federal do RN · 09/2025 — presente</div>
+              </div>
+            </div>
+            <div class="edu-card__deg">Tecnologia em Análise e Desenvolvimento de Sistemas</div>
+            <p class="section-head__sub">Formação técnica sólida em engenharia de software, banco de dados e desenvolvimento web.</p>
+            <ul class="edu-card__list">
+              <li>Estruturas de dados &amp; algoritmos</li>
+              <li>Banco de dados relacional &amp; SQL</li>
+              <li>Desenvolvimento web full-stack</li>
+              <li>Metodologias ágeis &amp; engenharia de software</li>
+            </ul>
+          </article>
+
+          <article class="edu-card card--spot" data-reveal="right">
+            <div class="edu-card__head">
+              <span class="edu-card__logo"><svg><use href="#i-book"/></svg></span>
+              <div>
+                <div class="edu-card__inst">Cursos &amp; Certificados</div>
+                <div class="edu-card__period">Aperfeiçoamento contínuo</div>
+              </div>
+            </div>
+            <div class="edu-card__deg">Certificações relevantes</div>
+            <p class="section-head__sub">Além da graduação, mantenho uma rotina constante de estudo prático.</p>
+            <ul class="edu-card__list">
+              <li>EF SET English Certificate — C2 Advanced</li>
+              <li>Curso Completo de Full-Stack — Udemy</li>
+              <li>Certificados Cambridge (Starters, Movers, Flyers)</li>
+              <li>Organização do 21º WTADS/WINFO — IFRN CNAT</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTATO ================= -->
+    <section class="section contact" id="contato">
+      <div class="container container--narrow">
+        <span class="section-head__index" data-reveal style="display:block;margin-bottom:var(--sp-6)">08 — Contato</span>
+        <h2 class="contact__big" data-reveal>
+          Vamos construir<br />algo <a href="mailto:pedrograaca@gmail.com">juntos</a>?
+        </h2>
+        <p class="contact__sub" data-reveal>
+          Estou aberto a oportunidades de <b>estágio</b> e a novos <b>clientes</b> de
+          desenvolvimento. Se curtiu meu trabalho, o próximo passo é uma conversa.
+        </p>
+
+        <div class="contact__actions" data-reveal>
+          <a class="btn btn--primary" data-magnetic href="https://wa.me/5584991256969?text=Ol%C3%A1%20Pedro%2C%20vi%20seu%20portf%C3%B3lio%21" target="_blank" rel="noopener">
+            Enviar mensagem <svg><use href="#i-whatsapp"/></svg>
+          </a>
+          <a class="btn btn--ghost" data-magnetic data-resume href="assets/docs/curriculo.pdf" download>
+            Baixar currículo <svg><use href="#i-download"/></svg>
+          </a>
+        </div>
+
+        <div class="contact__cards" data-reveal-group="80">
+          <a class="contact-card" data-reveal href="https://github.com/pedrogrca" target="_blank" rel="noopener">
+            <span class="contact-card__ic"><svg><use href="#i-github"/></svg></span>
+            <div><span class="k">GitHub</span><span class="v">@pedrogrca</span></div>
+          </a>
+          <a class="contact-card" data-reveal href="https://linkedin.com/in/pedrogrca" target="_blank" rel="noopener">
+            <span class="contact-card__ic"><svg><use href="#i-linkedin"/></svg></span>
+            <div><span class="k">LinkedIn</span><span class="v">/in/pedrogrca</span></div>
+          </a>
+          <button class="contact-card" data-reveal data-copy="pedrograaca@gmail.com" type="button">
+            <span class="contact-card__ic"><svg><use href="#i-copy"/></svg></span>
+            <div>
+              <span class="k">Email <span class="copy-feedback">copiado!</span></span>
+              <span class="v">pedrograaca@gmail.com</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a class="logo" href="#inicio">
+            <span class="logo__mark">PG</span>
+            <span>Pedro Graça</span>
+            <span class="logo__dot"></span>
+          </a>
+          <p>Desenvolvedor Full-Stack transformando ideias em produtos digitais escaláveis. Sempre aberto a um bom desafio.</p>
+        </div>
+        <div class="footer__col">
+          <h4>Navegação</h4>
+          <a href="#sobre">Sobre</a>
+          <a href="#stack">Stack</a>
+          <a href="#projetos">Projetos</a>
+          <a href="#experiencia">Experiência</a>
+        </div>
+        <div class="footer__col">
+          <h4>Redes</h4>
+          <a href="https://github.com/pedrogrca" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://linkedin.com/in/pedrogrca" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="mailto:pedrograaca@gmail.com">Email</a>
+        </div>
+      </div>
+      <div class="footer__bar">
+        <span>© <span data-year>2026</span> Pedro Henrique Graça. Feito com HTML, CSS &amp; JavaScript.</span>
+        <span class="footer__clock">
+          <span class="live-dot"></span>
+          <span data-clock>--:--</span> · Natal, BR
+        </span>
+        <a class="to-top" href="#inicio">Voltar ao topo <svg><use href="#i-arrow-up"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= SCRIPTS ================= -->
+  <script type="module" src="assets/js/main.js"></script>
+
+  <!-- Utilitários leves inline: relógio, ano, filtro de stack, copiar email -->
+  <script>
+    (function () {
+      // Ano
+      document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
+
+      // Relógio de Natal/RN (UTC-3)
+      const clock = document.querySelector("[data-clock]");
+      if (clock) {
+        const tick = () => {
+          const t = new Date().toLocaleTimeString("pt-BR", {
+            timeZone: "America/Fortaleza",
+            hour: "2-digit",
+            minute: "2-digit",
+          });
+          clock.textContent = t;
+        };
+        tick();
+        setInterval(tick, 1000 * 20);
+      }
+
+      // Filtro da stack
+      const filters = document.querySelectorAll(".filter-btn");
+      const techs = document.querySelectorAll(".tech");
+      filters.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filters.forEach((b) => b.classList.remove("is-active"));
+          btn.classList.add("is-active");
+          const f = btn.dataset.filter;
+          techs.forEach((t) => {
+            const show = f === "all" || t.dataset.cat === f;
+            t.classList.toggle("is-dimmed", !show);
+          });
+        });
+      });
+
+      // Copiar email
+      document.querySelectorAll("[data-copy]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const text = btn.dataset.copy;
+          try {
+            await navigator.clipboard.writeText(text);
+          } catch (_) {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            ta.remove();
+          }
+          const fb = btn.querySelector(".copy-feedback");
+          if (fb) {
+            fb.classList.add("show");
+            setTimeout(() => fb.classList.remove("show"), 1800);
+          }
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
