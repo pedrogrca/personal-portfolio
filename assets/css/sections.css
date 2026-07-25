@@ -534,6 +534,7 @@
 }
 .project:nth-child(even) .project__visual { border-left: none; border-right: 1px solid var(--border); }
 .project__mock {
+  position: relative;
   display: flex;
   flex-direction: column;
   width: 84%;
@@ -544,9 +545,43 @@
   box-shadow: var(--shadow-lg);
   overflow: hidden;
   transform: translateZ(40px);
-  transition: transform var(--dur) var(--ease-out-expo);
+  transition: transform var(--dur) var(--ease-out-expo), border-color var(--dur-fast),
+    box-shadow var(--dur);
+  cursor: pointer;
 }
 .project:hover .project__mock { transform: translateZ(40px) scale(1.015); }
+.project__mock:hover {
+  border-color: var(--accent);
+  box-shadow: 0 40px 80px -32px var(--accent-glow);
+}
+/* Dica "Abrir site" que surge sobre o print no hover */
+.project__open {
+  position: absolute;
+  inset: auto var(--sp-3) var(--sp-3) auto;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-4);
+  border-radius: var(--r-full);
+  background: color-mix(in srgb, var(--bg) 55%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--text);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity var(--dur-fast), transform var(--dur-fast) var(--ease-out-back);
+}
+.project__open svg { width: 14px; height: 14px; }
+.project__mock:hover .project__open,
+.project__mock:focus-visible .project__open {
+  opacity: 1;
+  transform: translateY(0);
+}
 .project__mock-bar {
   display: flex;
   align-items: center;
