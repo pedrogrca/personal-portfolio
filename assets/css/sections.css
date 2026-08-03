@@ -25,12 +25,19 @@
   letter-spacing: var(--ls-display);
   margin-bottom: var(--sp-6);
 }
-/* padding-bottom dá folga para o overflow:hidden não cortar a cedilha do "ç";
-   o margin-bottom negativo devolve o espaçamento apertado entre as linhas. */
-.hero__title .line { display: block; overflow: hidden; padding-bottom: 0.26em; margin-bottom: -0.2em; }
+/* A máscara mantém a animação de entrada e inclui a área dos descendentes,
+   evitando cortar caracteres como a cedilha de "Graça". */
+.hero__title .line {
+  display: block;
+  overflow: hidden;
+  padding: 0.08em 0 0.34em;
+  margin: -0.08em 0 -0.26em;
+}
 /* cada palavra sobe na entrada (JS split) */
 .hero__title .word {
   display: inline-block;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
   transform: translateY(110%);
   animation: rise 0.9s var(--ease-out-expo) forwards;
   animation-delay: calc(var(--wi, 0) * 80ms + 200ms);
