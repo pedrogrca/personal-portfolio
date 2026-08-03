@@ -33,7 +33,14 @@ export function initReveal() {
     },
     { rootMargin: "0px 0px -12% 0px", threshold: 0.15 }
   );
-  items.forEach((el) => io.observe(el));
+
+  const startObserving = () => items.forEach((el) => io.observe(el));
+  // O conteúdo acima da dobra só deve animar depois que o preloader sair.
+  if (document.documentElement.classList.contains("is-loaded") || !document.querySelector(".preloader")) {
+    startObserving();
+  } else {
+    document.addEventListener("preloader:done", startObserving, { once: true });
+  }
 
   // Timeline: a linha preenche conforme entra na viewport
   const timeline = document.querySelector(".timeline");

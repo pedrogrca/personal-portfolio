@@ -114,6 +114,11 @@
   overflow: hidden;
   box-shadow: var(--shadow-lg);
 }
+.hero__portrait-media {
+  position: absolute;
+  inset: -6% 0;
+  will-change: transform;
+}
 .hero__portrait img {
   display: block;
   width: 100%;
